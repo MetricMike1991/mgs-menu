@@ -19,3 +19,7 @@ python -m http.server 8000; Start-Process http://localhost:8000
 Notes:
 - This is a visual demo, not a production component. It focuses on look-and-feel and simple interactions.
 - Next steps: add images, sound effects, focus outlines, and finer animation timing to match the original exactly.
+
+Repository
+----------
+This project is published to GitHub: https://github.com/MetricMike1991/mgs-menu

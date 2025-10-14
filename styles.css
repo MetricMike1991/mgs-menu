@@ -1,0 +1,93 @@
+:root{
+  --bg:#0b1020;
+  --card-w:360px;
+  --card-h:240px;
+  --gap:36px;
+  --accent:#7be7ff;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+/* Reserve vertical scrollbar to avoid layout reflow on Windows when content width changes */
+html { overflow-y: scroll; }
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,#071224 0%,var(--bg) 100%);
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+  color:#e6f0ff;
+}
+.app{
+  /* make the UI fill the viewport like a game's full-screen menu */
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:48px 36px;
+  text-align:center;
+  contain: layout paint;
+  background: transparent; /* background handled by body */
+}
+.title{
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+.carousel-wrapper{
+  perspective:1400px;
+  height:420px; /* larger for fullscreen feel */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+}
+.carousel{
+  position:relative;
+  width:100%;
+  height:var(--card-h);
+  transform-style:preserve-3d;
+  transition:transform 700ms cubic-bezier(.2,.9,.25,1);
+  will-change: transform; /* promote to its own layer to avoid painting the whole page */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card{
+  position:absolute;
+  width:var(--card-w);
+  height:var(--card-h);
+  border-radius:10px;
+  background:#111827;
+  box-shadow:0 20px 40px rgba(2,6,23,.75), inset 0 -2px 6px rgba(255,255,255,.02);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--accent);
+  font-weight:700;
+  font-size:22px;
+  transform-origin:center center;
+  transition:transform 700ms cubic-bezier(.2,.9,.25,1), opacity 350ms;
+  backface-visibility: hidden; /* reduce subpixel flashing */
+  user-select:none;
+}
+.card .label{
+  text-align:center;
+}
+.card--center{
+  z-index:50;
+  box-shadow:0 30px 60px rgba(2,6,23,.85),0 2px 0 rgba(255,255,255,.02);
+}
+.card--side{z-index:40;opacity:0.95}
+.card--far{z-index:30;opacity:0.6}
+.hint{margin-top:18px;color:#9fb2c8;font-size:13px}
+/* small screens */
+@media (max-width:700px){
+  :root{--card-w:260px;--card-h:170px}
+  .carousel-wrapper{height:220px}
+}
